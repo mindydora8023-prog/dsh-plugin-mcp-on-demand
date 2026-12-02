@@ -1,0 +1,48 @@
+{
+  "name": "dsh-plugin-mcp-on-demand",
+  "version": "0.4.0",
+  "private": true,
+  "description": "MCP 按需装载：设置页可搜索、探测工具名；模型用到才挂载，用完即释放；mcpod_health 可先做配置/目录/连通性体检",
+  "main": "lib/index.js",
+  "type": "module",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./lib/*": "./lib/*",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/",
+    "locale/",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "scripts": {
+    "check": "node --check lib/index.js && node --check lib/config.js && node --check lib/catalog.js && node --check lib/limit.js && node --check lib/lifecycle.js && node --check lib/tools.js && node --check lib/routes.js && node --check lib/client.js && node --check lib/define.js && node --check lib/state-dir.js && node --check lib/json-store.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.2-rc.3 <0.3.0-0"
+  },
+  "license": "MIT"
+}
